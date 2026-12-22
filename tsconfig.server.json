@@ -1,0 +1,30 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "CommonJS",
+    "moduleResolution": "node",
+    "ignoreDeprecations": "6.0",
+    "lib": ["ES2022"],
+    "outDir": "./dist-server",
+    "rootDir": ".",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true
+  },
+  "include": [
+    "server/**/*.ts",
+    "src/lib/db.ts",
+    "src/lib/file-inspection.ts",
+    "src/lib/order-submission.ts",
+    "src/lib/pricing-calculator.ts",
+    "src/lib/print-job-recovery.ts",
+    "src/lib/private-storage.ts",
+    "src/lib/rate-limit.ts",
+    "src/lib/retention.ts",
+    "src/lib/session-verify.ts",
+    "src/models/**/*.ts",
+    "src/types/domain.ts"
+  ],
+  "exclude": ["node_modules"]
+}

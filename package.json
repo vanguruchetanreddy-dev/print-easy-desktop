@@ -1,0 +1,150 @@
+{
+  "name": "print-easy-desktop",
+  "version": "1.0.0",
+  "license": "MIT",
+  "description": "Print Easy Desktop - Smart document uploading and offline printing management system for Xerox shops",
+  "private": true,
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev:server": "tsx watch server/index.ts",
+    "dev:next": "next dev",
+    "dev": "concurrently -k -n SERVER,ELECTRON \"npm run dev:server\" \"wait-on http://localhost:3000/api/health && npm run electron:dev\"",
+    "build:next": "next build",
+    "build:server": "tsc -p tsconfig.server.json",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "build": "npm run build:next && npm run build:server && npm run build:electron",
+    "start": "node dist-server/server/index.js --prod",
+    "electron:dev": "tsc -p tsconfig.electron.json && electron .",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test:phase2": "tsx --test tests/phase2-auth.test.ts",
+    "test:phase3": "tsx --test tests/phase3-shop-dashboard.test.ts",
+    "test:phase4": "tsx --test tests/phase4-qr.test.ts",
+    "test:phase5": "tsx --test tests/phase5-customer-site.test.ts",
+    "test:phase6": "tsx --test tests/phase6-upload-orders.test.ts",
+    "test:phase7": "tsx --test tests/phase7-realtime.test.ts",
+    "test:phase8": "tsx --test tests/phase8-order-management.test.ts",
+    "test:phase9": "tsx --test tests/phase9-printing.test.ts",
+    "test:phase10": "tsx --test tests/phase10-complete-printing.test.ts",
+    "test:phase11": "tsx --test tests/phase11-deployment.test.ts",
+    "test:phase12": "tsx --test tests/phase12-production.test.ts",
+    "backup:create": "tsx scripts/backup.ts",
+    "backup:restore": "tsx scripts/restore.ts",
+    "pack:win": "electron-builder --win --dir",
+    "dist:win": "electron-builder --win nsis"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "express": "^5.3.0",
+    "jose": "^6.3.1",
+    "jszip": "^3.10.2",
+    "lucide-react": "^1.92.0",
+    "mongoose": "^9.13.6",
+    "multer": "^2.5.0",
+    "next": "^15.5.29",
+    "nodemailer": "^10.6.7",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "6.5.438",
+    "qrcode": "^1.5.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "sharp": "0.35.6",
+    "socket.io": "^4.8.4",
+    "socket.io-client": "^4.8.4",
+    "tailwind-merge": "^3.7.3",
+    "tailwindcss-animate": "^1.0.7",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/express": "^5.0.6",
+    "@types/multer": "^2.3.0",
+    "@types/node": "^26.6.12",
+    "@types/nodemailer": "^8.0.2",
+    "@types/pngjs": "^6.0.5",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "^10.7.1",
+    "concurrently": "^9.2.5",
+    "electron": "42.11.18",
+    "electron-builder": "^26.18.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "15.5.29",
+    "jsqr": "^1.4.0",
+    "mongodb-memory-server": "^12.0.0",
+    "pngjs": "^7.0.0",
+    "postcss": "^8.5.35",
+    "tailwindcss": "^3.4.17",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3",
+    "wait-on": "^9.5.1"
+  },
+  "allowScripts": {
+    "electron@42.11.18": true,
+    "electron-winstaller@5.4.0": true,
+    "esbuild@0.28.2": true,
+    "sharp@0.35.6": true
+  },
+  "build": {
+    "appId": "com.printeasy.desktop",
+    "productName": "Print Easy",
+    "asar": false,
+    "npmRebuild": false,
+    "directories": {
+      "buildResources": "build",
+      "output": "release"
+    },
+    "files": [
+      "dist-electron/**/*",
+      "dist-server/**/*",
+      ".next/**/*",
+      "!.next/cache/**/*",
+      "next.config.mjs",
+      "build/icon.png",
+      "package.json",
+      "!**/*.map",
+      "!src/**/*",
+      "!electron/**/*",
+      "!server/**/*",
+      "!tests/**/*",
+      "!docs/**/*",
+      "!scripts/**/*",
+      "!storage/**/*",
+      "!.env*",
+      "!tsconfig*",
+      "!release/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": ".env.example",
+        "to": ".env.example"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Print Easy",
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "Print-Easy-Setup-${version}.${ext}"
+    }
+  }
+}

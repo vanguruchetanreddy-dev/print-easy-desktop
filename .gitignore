@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+.next/
+.next-*/
+out/
+dist/
+dist-server/
+dist-electron/
+release/
+coverage/
+*.tsbuildinfo
+
+# Local environment & secrets
+.env
+.env.*
+!.env.example
+secure-config.json
+settings.json
+*.corrupted-*.bak
+
+# Private certificates & signing keys
+*.pfx
+*.p12
+*.pem
+*.key
+*.crt
+*.cer
+
+# Private storage, backups, and uploaded customer documents
+storage/
+uploads/
+converted/
+backups/
+print-easy-backup-*/
+
+# Logs & OS files
+logs/
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
