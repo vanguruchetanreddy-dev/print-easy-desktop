@@ -1,0 +1,54 @@
+name: Feature Request
+description: Suggest an improvement or new capability for Print Easy Desktop
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve Print Easy Desktop!
+        Please note our core project principles:
+        - **Offline payments only:** Customers pay Cash or UPI physically at the shop counter (no online payment gateways).
+        - **No automatic printing:** Printing must always require explicit shop-owner approval and print confirmation.
+
+  - type: dropdown
+    id: audience
+    attributes:
+      label: Who Is This Feature For?
+      options:
+        - Shop Owners / Counter Staff
+        - Customers (Mobile QR Website)
+        - Both Owners and Customers
+        - Developers / Contributors
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Shop Workflow Need
+      description: Describe the friction or missing capability in daily print-shop operation or development.
+      placeholder: For example, when handling 20+ orders at peak hours...
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Solution
+      description: Describe how you envision this feature working.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives Considered (Optional)
+      description: Mention any workarounds or alternative approaches you considered.
+
+  - type: checkboxes
+    id: contribution
+    attributes:
+      label: Contribution Interest
+      options:
+        - label: I would like to help implement this feature in a pull request.

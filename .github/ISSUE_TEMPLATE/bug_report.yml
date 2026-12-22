@@ -1,0 +1,99 @@
+name: Bug Report
+description: Report a bug or unexpected behavior in Print Easy Desktop
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting an issue!
+        - **Security vulnerabilities:** Please do **not** open a public issue. Use GitHub Private Vulnerability Reporting in the **Security** tab (see `SECURITY.md`).
+        - **Privacy reminder:** Never paste MongoDB connection URIs, passwords, JWT tokens, customer phone numbers, or uploaded customer documents.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected Area
+      description: Which part of Print Easy Desktop is experiencing the issue?
+      options:
+        - Owner Desktop App (Electron Shell / Startup)
+        - Dashboard / Order Management
+        - Printer Discovery / Windows Printing
+        - Print Queue / Spooler / Uncertain Jobs
+        - Document Conversion (PDF / JPG / PNG / DOCX / LibreOffice)
+        - Customer Mobile Upload / QR Code Page
+        - Real-Time Notifications (Socket.IO)
+        - Installer / Packaging / Setup
+        - Documentation
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What Happened?
+      description: Provide a clear and concise description of the bug.
+      placeholder: Describe the issue you observed...
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      description: List the exact steps needed to reproduce the issue.
+      placeholder: |
+        1. Open Print Easy Desktop and sign in as shop owner...
+        2. Navigate to '...'
+        3. Click '...'
+        4. Observe error...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs. Actual Behavior
+      description: Explain what you expected to happen and what happened instead.
+    validations:
+      required: true
+
+  - type: input
+    id: os_version
+    attributes:
+      label: Windows Version
+      placeholder: e.g., Windows 11 23H2 (64-bit) or Windows 10 22H2
+    validations:
+      required: true
+
+  - type: input
+    id: app_version
+    attributes:
+      label: Print Easy Version / Source Commit
+      placeholder: e.g., v1.0.0 installer or npm run dev from main
+    validations:
+      required: true
+
+  - type: input
+    id: printer_info
+    attributes:
+      label: Printer Model & Connection (if printing-related)
+      placeholder: e.g., HP LaserJet MFP M126nw (USB) or Canon PIXMA (Wi-Fi)
+
+  - type: dropdown
+    id: libreoffice
+    attributes:
+      label: LibreOffice Installed? (relevant for DOCX issues)
+      options:
+        - Not applicable
+        - Yes (auto-detected)
+        - Yes (configured via SOFFICE_PATH)
+        - "No"
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Scrubbed Logs or Error Message (Optional)
+      description: Paste any error message or scrubbed lines from `%APPDATA%\Print Easy\logs\app.log` (verify zero secrets or customer PII are included).
+      render: text

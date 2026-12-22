@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a Security Vulnerability (Private)
+    url: https://github.com/vanguruchetanreddy-dev/print-easy-desktop/security/advisories/new
+    about: Never open public issues for security vulnerabilities. Use private reporting instead.
+  - name: Documentation & Setup Guides
+    url: https://github.com/vanguruchetanreddy-dev/print-easy-desktop#readme
+    about: Review installation, MongoDB configuration, LAN QR setup, and printer troubleshooting guides first.
